@@ -3,7 +3,7 @@
 ## Quick Start
 
 ### 1. Start MongoDB locally
-Make sure MongoDB is running on your machine.
+Make sure MongoDB is running on your machine. On Windows, start the MongoDB service or run the `mongod` daemon before starting the backend.
 
 ### 2. Backend
 ```bash
