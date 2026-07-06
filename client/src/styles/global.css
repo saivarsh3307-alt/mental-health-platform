@@ -1,0 +1,271 @@
+/* ============================================================
+   global.css — Global Styles + Dark Mode
+   ============================================================ */
+
+/* ── CSS Variables (Light Mode) ──────────────────────────── */
+:root {
+  --bg:           #f8fafc;
+  --bg-secondary: #ffffff;
+  --text:         #0f172a;
+  --text-muted:   #64748b;
+  --card-bg:      #ffffff;
+  --card-border:  #e2e8f0;
+  --navbar-bg:    #0f766e;
+  --input-bg:     #ffffff;
+  --input-border: #cbd5e1;
+  --teal:         #0f766e;
+  --teal-light:   #ccfbf1;
+  --shadow:       rgba(0, 0, 0, 0.08);
+  --transition:   all 0.3s ease;
+}
+
+/* ── CSS Variables (Dark Mode) ───────────────────────────── */
+[data-theme='dark'] {
+  --bg:           #0f172a;
+  --bg-secondary: #1e293b;
+  --text:         #e2e8f0;
+  --text-muted:   #94a3b8;
+  --card-bg:      #1e293b;
+  --card-border:  #334155;
+  --navbar-bg:    #0d1117;
+  --input-bg:     #1e293b;
+  --input-border: #475569;
+  --teal:         #14b8a6;
+  --teal-light:   #134e4a;
+  --shadow:       rgba(0, 0, 0, 0.4);
+}
+
+/* ── Base ────────────────────────────────────────────────── */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  transition: var(--transition);
+  min-height: 100vh;
+}
+
+/* ── Navbar ──────────────────────────────────────────────── */
+.navbar {
+  background-color: var(--navbar-bg) !important;
+  box-shadow: 0 2px 12px var(--shadow);
+}
+.navbar-brand {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #fff !important;
+  letter-spacing: -0.3px;
+}
+.nav-link {
+  color: rgba(255,255,255,0.85) !important;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+.nav-link:hover { color: #fff !important; }
+
+/* ── Cards ───────────────────────────────────────────────── */
+.card {
+  background-color: var(--card-bg) !important;
+  border: 1px solid var(--card-border) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 2px 10px var(--shadow);
+  transition: var(--transition);
+}
+.card:hover { box-shadow: 0 6px 24px var(--shadow); }
+
+/* ── Inputs ──────────────────────────────────────────────── */
+.form-control, .form-select {
+  background-color: var(--input-bg) !important;
+  border-color: var(--input-border) !important;
+  color: var(--text) !important;
+  border-radius: 10px !important;
+  transition: var(--transition);
+}
+.form-control:focus, .form-select:focus {
+  border-color: var(--teal) !important;
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.15) !important;
+}
+.form-label { color: var(--text); font-weight: 500; }
+textarea.form-control { resize: vertical; }
+
+/* ── Buttons ─────────────────────────────────────────────── */
+.btn-teal {
+  background-color: var(--teal);
+  border-color: var(--teal);
+  color: #fff;
+  font-weight: 600;
+  border-radius: 10px;
+  padding: 0.5rem 1.4rem;
+  transition: var(--transition);
+}
+.btn-teal:hover {
+  background-color: #0d5f59;
+  border-color: #0d5f59;
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+/* ── Page Wrapper ────────────────────────────────────────── */
+.page-wrapper {
+  min-height: calc(100vh - 64px);
+  padding: 2rem 0;
+  background-color: var(--bg);
+}
+
+/* ── Hero Section ────────────────────────────────────────── */
+.hero-section {
+  background: linear-gradient(135deg, #0f766e 0%, #0e7490 100%);
+  color: #fff;
+  padding: 5rem 0 4rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero-section::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0; right: 0;
+  height: 60px;
+  background: var(--bg);
+  clip-path: ellipse(55% 100% at 50% 100%);
+}
+.hero-section h1 { font-size: 2.8rem; font-weight: 800; margin-bottom: 1rem; }
+.hero-section p  { font-size: 1.15rem; opacity: 0.9; max-width: 560px; margin: 0 auto 2rem; }
+
+/* ── Feature Cards ───────────────────────────────────────── */
+.feature-icon {
+  width: 60px; height: 60px;
+  border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.7rem;
+  margin-bottom: 1rem;
+  background: var(--teal-light);
+}
+
+/* ── Mood Buttons ────────────────────────────────────────── */
+.mood-btn {
+  border: 2px solid var(--card-border);
+  background: var(--card-bg);
+  border-radius: 14px;
+  padding: 1rem 0.8rem;
+  cursor: pointer;
+  transition: var(--transition);
+  text-align: center;
+  color: var(--text);
+  font-size: 0.85rem;
+}
+.mood-btn:hover   { border-color: var(--teal); transform: translateY(-3px); }
+.mood-btn.active  {
+  border-color: var(--teal);
+  background: var(--teal-light);
+  box-shadow: 0 0 0 3px rgba(15,118,110,0.2);
+}
+.mood-emoji { font-size: 2.4rem; display: block; margin-bottom: 0.3rem; }
+
+/* ── Community Posts ─────────────────────────────────────── */
+.post-card {
+  border-left: 4px solid var(--teal) !important;
+  border-radius: 12px !important;
+  transition: var(--transition);
+}
+.post-card:hover { transform: translateX(4px); }
+
+.tag-badge {
+  background: var(--teal-light);
+  color: var(--teal);
+  border-radius: 20px;
+  padding: 2px 10px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+/* ── Resource Cards ──────────────────────────────────────── */
+.resource-card {
+  border-top: 4px solid var(--teal) !important;
+  transition: var(--transition);
+}
+.resource-card:hover { transform: translateY(-4px); }
+
+.category-badge {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 20px;
+}
+
+/* ── Counselor Card ──────────────────────────────────────── */
+.counselor-card { transition: var(--transition); }
+.counselor-card:hover { transform: translateY(-4px); }
+.counselor-avatar {
+  width: 72px; height: 72px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #0f766e, #0e7490);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.8rem;
+  color: #fff;
+  margin: 0 auto 1rem;
+}
+
+/* ── Alert / Messages ────────────────────────────────────── */
+.alert {
+  border-radius: 12px !important;
+  border: none !important;
+}
+
+/* ── Text colours ────────────────────────────────────────── */
+h1, h2, h3, h4, h5, h6 { color: var(--text); }
+p, span, li, td, th    { color: var(--text-muted); }
+.text-dark-mode        { color: var(--text) !important; }
+
+/* ── Auth pages ──────────────────────────────────────────── */
+.auth-card {
+  max-width: 440px;
+  margin: 3rem auto;
+  border-radius: 18px !important;
+}
+
+/* ── Dashboard stats ─────────────────────────────────────── */
+.stat-card {
+  border-radius: 16px !important;
+  text-align: center;
+  padding: 1.5rem;
+}
+.stat-number {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--teal);
+}
+.stat-label {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* ── Footer ──────────────────────────────────────────────── */
+footer {
+  background: var(--navbar-bg);
+  color: rgba(255,255,255,0.7);
+  text-align: center;
+  padding: 1.5rem;
+  margin-top: 4rem;
+  font-size: 0.9rem;
+}
+
+/* ── Spinner ─────────────────────────────────────────────── */
+.loading-spinner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 200px;
+}
+
+/* ── Scrollbar (dark mode) ───────────────────────────────── */
+[data-theme='dark'] ::-webkit-scrollbar       { width: 8px; }
+[data-theme='dark'] ::-webkit-scrollbar-track  { background: #1e293b; }
+[data-theme='dark'] ::-webkit-scrollbar-thumb  { background: #475569; border-radius: 4px; }
